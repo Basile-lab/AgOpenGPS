@@ -7,6 +7,9 @@ on:
       - decoupe-parcelle
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 env:
   SOLUTION_FILE_PATH: ./SourceCode/AgOpenGPS.sln
   PUBLISH_DIR: ./AgOpenGPS
@@ -36,3 +39,24 @@ jobs:
       with:
         name: AgOpenGPS-decoupe-parcelle
         path: ${{env.PUBLISH_DIR}}
+
+    - name: Zip
+      shell: powershell
+      run: Compress-Archive -Path "${{env.PUBLISH_DIR}}/*" -DestinationPath "AgOpenGPS-decoupe-parcelle.zip"
+
+    - name: Read base version
+      shell: bash
+      run: echo "BASE_VERSION=$(tr -d '[:space:]' < .github/upstream-base.txt)" >> $GITHUB_ENV
+
+    # Permanent download place: the "Releases" section of the repository
+    - name: Create release
+      uses: softprops/action-gh-release@v2
+      with:
+        tag_name: decoupe-${{ env.BASE_VERSION }}-${{ github.run_number }}
+        name: Decoupage parcelle (AgOpenGPS ${{ env.BASE_VERSION }}) - build ${{ github.run_number }}
+        target_commitish: ${{ github.sha }}
+        make_latest: true
+        body: |
+          AgOpenGPS ${{ env.BASE_VERSION }} avec l'outil Decoupage parcelle.
+          Telecharger AgOpenGPS-decoupe-parcelle.zip, le dezipper dans un nouveau dossier et lancer AgOpenGPS.exe.
+        files: AgOpenGPS-decoupe-parcelle.zip

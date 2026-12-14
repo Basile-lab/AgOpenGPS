@@ -27,7 +27,8 @@ Limite : sur un champ tres concave coupe en plusieurs morceaux, les morceaux d'u
 
 ## Recuperer le programme compile
 
-Onglet **Actions** → **Build decoupe parcelle** → dernier passage vert → **Artifacts** → `AgOpenGPS-decoupe-parcelle`.
+Section **Releases** de la page du depot (a droite) : telecharger `AgOpenGPS-decoupe-parcelle.zip`.
+Lien direct vers la derniere version : https://github.com/Basile-lab/AgOpenGPS/releases/latest/download/AgOpenGPS-decoupe-parcelle.zip
 
 ## Passer a une nouvelle version officielle
 
