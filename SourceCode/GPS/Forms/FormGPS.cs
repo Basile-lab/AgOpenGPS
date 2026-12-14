@@ -317,6 +317,9 @@ namespace AgOpenGPS
             //winform initialization
             InitializeComponent();
 
+            // Field split tool (Decoupage parcelle)
+            AddSplitFieldMenuItem();
+
             InitializeLanguages();
 
             AppCore = new ApplicationCore(
